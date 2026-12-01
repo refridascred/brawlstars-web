@@ -33,8 +33,8 @@ jobs:
       - name: Build
         run: cd web && npx vite build
 
-      - name: Move assets into dist
-        run: mv web/public/assets web/dist/assets
+      - name: Merge assets into dist
+        run: cp -a web/public/assets/. web/dist/assets/
 
       - name: Add CNAME
         run: echo 'playbrawlstars.scred.fun' > web/dist/CNAME
